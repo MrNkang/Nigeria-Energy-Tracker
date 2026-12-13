@@ -27,6 +27,9 @@ const jsonld = {
 <Base
   title="Nigeria Energy Tracker | Ranking Electricity Reform Across Nigeria's 36 States and the FCT"
   ogTitle="Nigeria Energy Tracker | Which states are ready for the electricity market?"
+  ogDescription="Scoring all 36 states and the FCT on electricity market readiness under the Electricity Act 2023. By Veriv Africa."
+  twitterTitle="Nigeria Energy Tracker"
+  twitterDescription="Which Nigerian states are ready for the electricity market? Rankings, methodology and the 2026 report."
   description="The Nigeria Energy Tracker scores all 36 states and the FCT on electricity market readiness under the Electricity Act 2023, on 17 indicators across five pillars, from laws passed to people electrified. An initiative of Veriv Africa."
   path="/"
   jsonld={jsonld}
@@ -73,6 +76,7 @@ const jsonld = {
         {bottom.map((s) => <RankRow state={s} />)}
       </div>
       <div class="source">= marks a tie. Tied states share a rank and are listed A to Z, so ranks run from 1 to 12.</div>
+      <div class="source" style="margin-top:8px">Source: {SITE.reportTitle}, Veriv Africa, {SITE.edition} · Full state profiles in the report</div>
       <a class="more" href="/rankings/">See all 36 states and the FCT</a>
     </div>
   </section>
