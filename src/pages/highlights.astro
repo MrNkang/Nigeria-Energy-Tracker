@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Wire from '../components/Wire.astro';
+import { WIRE } from '../data/site.js';
+---
+<Base
+  title="Highlights: On the Wire | Nigeria Energy Tracker"
+  description="What moved this quarter in Nigeria's electricity market: transmission, regulation, state handovers, markets and renewables, each linked to its source."
+  path="/highlights/"
+>
+  <section class="pulse page">
+    <div class="wrap">
+      <div class="sec-head"><h1 style="font-size:clamp(34px,5vw,60px);max-width:none">On the <span class="wireword">wire<svg class="wu" viewBox="0 0 200 30" aria-hidden="true" preserveAspectRatio="none"><path class="wu-base" pathLength="100" d="M4,6 C58,28 142,28 196,6"/><path class="wu-live" pathLength="100" d="M4,6 C58,28 142,28 196,6"/></svg></span></h1><span class="label" style="color:rgba(13,30,54,.5)">What moved this quarter</span></div>
+      <Wire items={WIRE} />
+    </div>
+  </section>
+</Base>

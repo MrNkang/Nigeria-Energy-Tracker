@@ -1,0 +1,111 @@
+---
+import '../styles/base.css';
+import '../styles/site.css';
+import Lockup from '../components/Lockup.astro';
+import { SITE, NAV, EXPLORE } from '../data/site.js';
+
+const {
+  title,
+  description,
+  path = '/',
+  noindex = false,
+  image = '/og-image.png',
+  ogTitle = title,
+  jsonld = null,
+} = Astro.props;
+const url = SITE.url + path;
+const here = Astro.url.pathname;
+const current = (href) => (here.startsWith(href) ? 'page' : undefined);
+const links = [...NAV, EXPLORE];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{noindex && <meta name="robots" content="noindex">}
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta name="theme-color" content="#0D1E36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={SITE.url + image}>
+<meta property="og:locale" content="en_NG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={ogTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={SITE.url + image}>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap-index.xml">
+{jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Tracking energy reform across Nigeria</span><span>36 states and the FCT</span><span>Electricity Act 2023</span><span>nigeriaenergytracker.com</span>
+    <span>Tracking energy reform across Nigeria</span><span>36 states and the FCT</span><span>Electricity Act 2023</span><span>nigeriaenergytracker.com</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="/" aria-label="Nigeria Energy Tracker home"><Lockup /></a>
+    <nav class="nav-right" aria-label="Main">
+      {NAV.map((l) => <a class="link" href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      <a class="cta" href={EXPLORE.href}>{EXPLORE.label}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </nav>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main, small screens" hidden>
+    <a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a>
+    {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+  </nav>
+</header>
+
+<main id="main">
+<slot />
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={EXPLORE.href}>States</a>
+    </nav>
+    <div class="foot">
+      <div class="foot-left">
+        <svg viewBox="0 0 995 905" aria-hidden="true"><g fill="#E4F995"><path d="M298.593 365.146H0V904.99H298.593V365.146Z"/><path d="M730.739 904.999H432.146L228.7 117.436H527.292L730.739 904.999Z"/><path d="M994.225 0H695.632V787.564H994.225V0Z"/></g></svg>
+        <span class="fine">Nigeria Energy Tracker · An initiative of <a class="veriv" href="https://www.verivafrica.com" target="_blank" rel="noopener">Veriv Africa</a></span>
+      </div>
+      <span class="fine">nigeriaenergytracker.com · {SITE.email}</span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  // small-screen menu
+  (function () {
+    var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function () {
+      var open = menu.hidden;
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
+  })();
+</script>
+</body>
+</html>

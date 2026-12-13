@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nigeriaenergytracker.com/sitemap-index.xml

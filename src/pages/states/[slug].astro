@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import NigeriaMap from '../../components/NigeriaMap.astro';
+import PillarPanel from '../../components/PillarPanel.astro';
+import { SITE, STATES, MAX_SCORE, MAX_MOBILITY, RANKS, rankLabel, list } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return STATES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+
+// Everything below is worked out from the published scores; nothing is added to them.
+const tiedWith = STATES.filter((x) => x.score === s.score && x.name !== s.name);
+const region = STATES.filter((x) => x.region === s.region);
+const regionLevels = [...new Set(region.map((x) => x.score))].sort((a, b) => b - a);
+const regionRank = regionLevels.indexOf(s.score) + 1;
+const regionTied = region.filter((x) => x.score === s.score).length > 1;
+const i = STATES.indexOf(s);
+const prev = STATES[i - 1], next = STATES[i + 1];
+const title = `${s.longName}: ${s.score} of ${MAX_SCORE} | Nigeria Energy Tracker`;
+const description = `${s.longName} meets ${s.score} of 17 indicators of electricity market readiness under the Electricity Act 2023, rank ${rankLabel(s)} among the 36 states and the FCT.`;
+---
+<Base title={title} description={description} path={s.href} image={`/og/${s.slug}.png`}>
+  <section class="state-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/states/">States</a> / {s.name}</nav>
+      <div class="state-top">
+        <div>
+          <h1>{s.longName}</h1>
+          <div class="state-meta label">Rank {rankLabel(s)} · {s.region} · {SITE.edition} edition</div>
+        </div>
+        <div class="state-score">{s.score}<small>/{MAX_SCORE}</small><span class="label">Indicators met</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap state-grid">
+      <div>
+        <PillarPanel state={s} heading={false} />
+        <h2 class="small" style="margin-top:56px">Where {s.name} stands</h2>
+        <dl class="facts" style="margin-top:22px">
+          <div><dt>Overall rank</dt><dd>{rankLabel(s)} of {RANKS} ranks{tiedWith.length > 0 && <>, level with {tiedWith.map((x, k) => <>{k > 0 && (k === tiedWith.length - 1 ? ' and ' : ', ')}<a href={x.href}>{x.name}</a></>)}</>}</dd></div>
+          <div><dt>Score</dt><dd>{s.score} of {MAX_SCORE} indicators met</dd></div>
+          <div><dt>Within {s.region}</dt><dd>Rank {regionTied ? '=' : ''}{regionRank} among the {region.length} scored in the region</dd></div>
+          <div><dt>Clean mobility</dt><dd>{s.mobility} of {MAX_MOBILITY}</dd></div>
+        </dl>
+      </div>
+      <div>
+        <NigeriaMap selected={s.name} />
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="source" style="margin-top:36px">Source: {SITE.reportTitle}, Veriv Africa, {SITE.edition}</div>
+      <nav class="pager" aria-label="Neighbouring states in the ranking">
+        {prev ? <a href={prev.href}><span class="label">Ranked above</span><strong>{prev.name} · {prev.score}/{MAX_SCORE}</strong></a> : <a href="/rankings/"><span class="label">Full ranking</span><strong>All 36 states and the FCT</strong></a>}
+        {next ? <a class="next" href={next.href}><span class="label">Ranked below</span><strong>{next.name} · {next.score}/{MAX_SCORE}</strong></a> : <a class="next" href="/rankings/"><span class="label">Full ranking</span><strong>All 36 states and the FCT</strong></a>}
+      </nav>
+    </div>
+  </section>
+</Base>
