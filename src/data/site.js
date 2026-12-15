@@ -33,6 +33,14 @@ export const PILLARS = [
 ];
 export const MAX_SCORE = 17;
 export const MAX_MOBILITY = 4;
+// The four things the clean mobility score counts, in the order of each state's mobilityItems.
+// Source: the team's database, sheet "state_ranking_clean_mobility".
+export const MOBILITY_ITEMS = [
+  'EV charging units',
+  'Alternative electric transport (tricycles and motorcycles)',
+  'EV taxis',
+  'CNG buses',
+];
 export const REGIONS = [
   ['North Central', 'NC'], ['North East', 'NE'], ['North West', 'NW'],
   ['South East', 'SE'], ['South South', 'SS'], ['South West', 'SW'],

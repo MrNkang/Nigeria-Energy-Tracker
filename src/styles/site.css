@@ -159,3 +159,12 @@ h2.small{font-size:clamp(24px,3vw,32px)}
 /* Map boundary credit (CC BY 4.0), once per page in the footer instead of under each map. */
 .foot-credit{margin-top:22px;font-size:12px;color:rgba(255,255,255,.42)}
 .foot-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* State page: the four items behind the clean mobility score. */
+.facts.mob div{grid-template-columns:1fr auto;align-items:baseline}
+.facts.mob dt{padding-top:0}
+.facts.mob dd{text-align:right;white-space:nowrap}
+.facts.mob dd.no{font-weight:500;color:rgba(255,255,255,.5)}
+.facts.mob dd small{font-weight:500;font-size:13px;color:rgba(255,255,255,.6);white-space:normal}
+@media(max-width:560px){.facts.mob div{grid-template-columns:1fr auto;gap:14px}.facts.mob dd small{display:block}}
+#clean-mobility{scroll-margin-top:96px}

@@ -75,6 +75,11 @@ import { SITE, STATES, REGIONS, MAX_SCORE, shade, rankLabel } from '../../data/s
           c.classList.toggle('off', reg !== 'all' && c.dataset.reg !== reg);
           tiles.appendChild(c);
         });
+        // with the Clean mobility lens on, a state opens at its clean mobility breakdown
+        [].slice.call(map.querySelectorAll('a')).concat(cells).forEach(function (el) {
+          var h = (el.getAttribute('href') || '').split('#')[0];
+          if (h) el.setAttribute('href', h + (lens === 'mob' ? '#clean-mobility' : ''));
+        });
         readout.textContent = base();
       }
       function group(attr, fn) {
