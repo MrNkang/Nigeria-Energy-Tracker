@@ -149,3 +149,13 @@ h2.small{font-size:clamp(24px,3vw,32px)}
   .wrow .dot{grid-row:1 / span 3;align-self:start;margin-top:2px}
   .wtag,.wtxt,.wsrc{grid-column:2}
 }
+
+/* Small phones: the seven region buttons share the row and do not run off the screen. */
+@media(max-width:400px){
+  .sorts{max-width:100%}
+  .sorts button{flex:1 1 auto;min-width:0;padding-left:9px;padding-right:9px}
+}
+
+/* Map boundary credit (CC BY 4.0), once per page in the footer instead of under each map. */
+.foot-credit{margin-top:22px;font-size:12px;color:rgba(255,255,255,.42)}
+.foot-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}

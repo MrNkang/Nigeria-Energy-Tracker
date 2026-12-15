@@ -40,7 +40,8 @@ section[id]{scroll-margin-top:var(--head-h)}
 /* ----- hero: the cropped icon ----- */
 .hero{position:relative;overflow:hidden}
 .hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,560px) 1fr;min-height:560px}
-@media(max-width:860px){.hero-inner{grid-template-columns:1fr;min-height:0}}
+/* minmax(0,1fr): the column must not grow to fit the cropped icon, or the copy runs off a phone screen */
+@media(max-width:860px){.hero-inner{grid-template-columns:minmax(0,1fr);min-height:0}}
 .hero-copy{padding:88px 0 56px;position:relative;z-index:2}
 h1{
   font-weight:700;letter-spacing:-0.03em;line-height:0.95;
