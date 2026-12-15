@@ -1,0 +1,788 @@
+[
+ {
+  "name": "Lagos",
+  "slug": "lagos",
+  "code": "LAG",
+  "region": "South West",
+  "pillars": [
+   3,
+   2,
+   3,
+   3,
+   4
+  ],
+  "score": 15,
+  "mobility": 3,
+  "mobilityItems": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "name": "Edo",
+  "slug": "edo",
+  "code": "EDO",
+  "region": "South South",
+  "pillars": [
+   3,
+   3,
+   2,
+   3,
+   3
+  ],
+  "score": 14,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "name": "Delta",
+  "slug": "delta",
+  "code": "DEL",
+  "region": "South South",
+  "pillars": [
+   3,
+   0,
+   2,
+   3,
+   5
+  ],
+  "score": 13,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Enugu",
+  "slug": "enugu",
+  "code": "ENU",
+  "region": "South East",
+  "pillars": [
+   3,
+   3,
+   2,
+   3,
+   2
+  ],
+  "score": 13,
+  "mobility": 2,
+  "mobilityItems": [
+   1,
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "Niger",
+  "slug": "niger",
+  "code": "NIG",
+  "region": "North Central",
+  "pillars": [
+   2,
+   3,
+   2,
+   3,
+   3
+  ],
+  "score": 13,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Abia",
+  "slug": "abia",
+  "code": "ABI",
+  "region": "South East",
+  "pillars": [
+   3,
+   1,
+   2,
+   2,
+   4
+  ],
+  "score": 12,
+  "mobility": 2,
+  "mobilityItems": [
+   1,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "name": "Ekiti",
+  "slug": "ekiti",
+  "code": "EKI",
+  "region": "South West",
+  "pillars": [
+   2,
+   3,
+   2,
+   3,
+   2
+  ],
+  "score": 12,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Imo",
+  "slug": "imo",
+  "code": "IMO",
+  "region": "South East",
+  "pillars": [
+   2,
+   3,
+   2,
+   3,
+   2
+  ],
+  "score": 12,
+  "mobility": 1,
+  "mobilityItems": [
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Kaduna",
+  "slug": "kaduna",
+  "code": "KAD",
+  "region": "North West",
+  "pillars": [
+   2,
+   1,
+   2,
+   3,
+   4
+  ],
+  "score": 12,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "mobilityNotes": {
+   "1": "electric bikes"
+  }
+ },
+ {
+  "name": "Ogun",
+  "slug": "ogun",
+  "code": "OGN",
+  "region": "South West",
+  "pillars": [
+   3,
+   1,
+   2,
+   3,
+   3
+  ],
+  "score": 12,
+  "mobility": 1,
+  "mobilityItems": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "mobilityNotes": {
+   "1": "1,500 electric motorcycles"
+  }
+ },
+ {
+  "name": "Cross River",
+  "slug": "cross-river",
+  "code": "CRS",
+  "region": "South South",
+  "pillars": [
+   3,
+   1,
+   2,
+   3,
+   2
+  ],
+  "score": 11,
+  "mobility": 2,
+  "mobilityItems": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "name": "Gombe",
+  "slug": "gombe",
+  "code": "GOM",
+  "region": "North East",
+  "pillars": [
+   3,
+   1,
+   2,
+   3,
+   2
+  ],
+  "score": 11,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "name": "Kano",
+  "slug": "kano",
+  "code": "KAN",
+  "region": "North West",
+  "pillars": [
+   2,
+   1,
+   2,
+   3,
+   3
+  ],
+  "score": 11,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "name": "Nasarawa",
+  "slug": "nasarawa",
+  "code": "NAS",
+  "region": "North Central",
+  "pillars": [
+   2,
+   1,
+   2,
+   3,
+   3
+  ],
+  "score": 11,
+  "mobility": 2,
+  "mobilityItems": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "Akwa Ibom",
+  "slug": "akwa-ibom",
+  "code": "AKW",
+  "region": "South South",
+  "pillars": [
+   3,
+   0,
+   2,
+   2,
+   3
+  ],
+  "score": 10,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Bayelsa",
+  "slug": "bayelsa",
+  "code": "BAY",
+  "region": "South South",
+  "pillars": [
+   3,
+   1,
+   2,
+   3,
+   1
+  ],
+  "score": 10,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Ebonyi",
+  "slug": "ebonyi",
+  "code": "EBO",
+  "region": "South East",
+  "pillars": [
+   2,
+   0,
+   2,
+   3,
+   3
+  ],
+  "score": 10,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Ondo",
+  "slug": "ondo",
+  "code": "OND",
+  "region": "South West",
+  "pillars": [
+   3,
+   1,
+   2,
+   3,
+   1
+  ],
+  "score": 10,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Oyo",
+  "slug": "oyo",
+  "code": "OYO",
+  "region": "South West",
+  "pillars": [
+   2,
+   1,
+   2,
+   3,
+   2
+  ],
+  "score": 10,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Adamawa",
+  "slug": "adamawa",
+  "code": "ADA",
+  "region": "North East",
+  "pillars": [
+   2,
+   0,
+   2,
+   2,
+   3
+  ],
+  "score": 9,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "FCT",
+  "slug": "fct",
+  "code": "FCT",
+  "region": "North Central",
+  "pillars": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ],
+  "score": 9,
+  "mobility": 3,
+  "mobilityItems": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "name": "Jigawa",
+  "slug": "jigawa",
+  "code": "JIG",
+  "region": "North West",
+  "pillars": [
+   2,
+   1,
+   2,
+   3,
+   1
+  ],
+  "score": 9,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Kebbi",
+  "slug": "kebbi",
+  "code": "KEB",
+  "region": "North West",
+  "pillars": [
+   3,
+   1,
+   2,
+   3,
+   0
+  ],
+  "score": 9,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Kwara",
+  "slug": "kwara",
+  "code": "KWA",
+  "region": "North Central",
+  "pillars": [
+   2,
+   0,
+   2,
+   3,
+   2
+  ],
+  "score": 9,
+  "mobility": 2,
+  "mobilityItems": [
+   1,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "name": "Plateau",
+  "slug": "plateau",
+  "code": "PLA",
+  "region": "North Central",
+  "pillars": [
+   2,
+   1,
+   2,
+   3,
+   1
+  ],
+  "score": 9,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Taraba",
+  "slug": "taraba",
+  "code": "TAR",
+  "region": "North East",
+  "pillars": [
+   3,
+   0,
+   2,
+   3,
+   1
+  ],
+  "score": 9,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Benue",
+  "slug": "benue",
+  "code": "BEN",
+  "region": "North Central",
+  "pillars": [
+   3,
+   0,
+   2,
+   2,
+   1
+  ],
+  "score": 8,
+  "mobility": 2,
+  "mobilityItems": [
+   1,
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "Katsina",
+  "slug": "katsina",
+  "code": "KAT",
+  "region": "North West",
+  "pillars": [
+   2,
+   0,
+   2,
+   3,
+   1
+  ],
+  "score": 8,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mobilityNotes": {
+   "3": "hybrid buses"
+  }
+ },
+ {
+  "name": "Kogi",
+  "slug": "kogi",
+  "code": "KOG",
+  "region": "North Central",
+  "pillars": [
+   3,
+   1,
+   1,
+   3,
+   0
+  ],
+  "score": 8,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "Osun",
+  "slug": "osun",
+  "code": "OSU",
+  "region": "South West",
+  "pillars": [
+   2,
+   0,
+   2,
+   3,
+   1
+  ],
+  "score": 8,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Rivers",
+  "slug": "rivers",
+  "code": "RIV",
+  "region": "South South",
+  "pillars": [
+   3,
+   0,
+   2,
+   2,
+   1
+  ],
+  "score": 8,
+  "mobility": 1,
+  "mobilityItems": [
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Sokoto",
+  "slug": "sokoto",
+  "code": "SOK",
+  "region": "North West",
+  "pillars": [
+   2,
+   0,
+   2,
+   3,
+   1
+  ],
+  "score": 8,
+  "mobility": 1,
+  "mobilityItems": [
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Anambra",
+  "slug": "anambra",
+  "code": "ANA",
+  "region": "South East",
+  "pillars": [
+   2,
+   1,
+   1,
+   3,
+   0
+  ],
+  "score": 7,
+  "mobility": 2,
+  "mobilityItems": [
+   1,
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "Yobe",
+  "slug": "yobe",
+  "code": "YOB",
+  "region": "North East",
+  "pillars": [
+   0,
+   0,
+   2,
+   3,
+   1
+  ],
+  "score": 6,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "Borno",
+  "slug": "borno",
+  "code": "BOR",
+  "region": "North East",
+  "pillars": [
+   0,
+   0,
+   1,
+   2,
+   2
+  ],
+  "score": 5,
+  "mobility": 2,
+  "mobilityItems": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "name": "Zamfara",
+  "slug": "zamfara",
+  "code": "ZAM",
+  "region": "North West",
+  "pillars": [
+   0,
+   1,
+   1,
+   3,
+   0
+  ],
+  "score": 5,
+  "mobility": 1,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "name": "Bauchi",
+  "slug": "bauchi",
+  "code": "BAU",
+  "region": "North East",
+  "pillars": [
+   0,
+   0,
+   1,
+   3,
+   0
+  ],
+  "score": 4,
+  "mobility": 0,
+  "mobilityItems": [
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+]

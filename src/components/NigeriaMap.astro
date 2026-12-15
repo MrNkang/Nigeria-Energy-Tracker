@@ -1,0 +1,48 @@
+---
+// The map of the 36 states and the FCT. Every state is a real link to its profile page.
+// Boundaries: geoBoundaries (www.geoboundaries.org), data from GRID3 (data.grid3.org), CC BY 4.0.
+import { STATES, MAP, MAX_SCORE, shade, bbox, rankLabel } from '../data/site.js';
+const { selected = null } = Astro.props;
+
+// Lagos and the FCT are small on the map: each also gets a framed, enlarged copy.
+const INSETS = [
+  { n: 'FCT', x: 596, y: 640, w: 192, h: 126 },
+  { n: 'Lagos', x: 800, y: 640, w: 192, h: 126 },
+].map((ins) => {
+  const b = bbox(MAP.paths[ins.n]), pad = 10;
+  const k = Math.min((ins.w - 2 * pad) / b.w, (ins.h - 2 * pad) / b.h);
+  const tx = ins.x + ins.w / 2 - (b.x + b.w / 2) * k, ty = ins.y + ins.h / 2 - (b.y + b.h / 2) * k;
+  return { ...ins, s: STATES.find((x) => x.name === ins.n), t: `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(3)})` };
+});
+const HITS = { Lagos: [60, 30], FCT: [40, 40] }; // larger finger targets over the two small shapes
+const tip = (s) => `${s.longName}: ${s.score} of ${MAX_SCORE}, rank ${rankLabel(s)}`;
+const data = (s) => ({ 'data-n': s.name, 'data-score': s.score, 'data-mob': s.mobility, 'data-reg': s.region, 'data-rank': rankLabel(s) });
+---
+<svg class="nmap" viewBox={MAP.viewBox} role="group" aria-label="Map of Nigeria's 36 states and the FCT, shaded by score. Each state opens its profile.">
+  <g>
+    {STATES.map((s) => (
+      <a href={s.href} class:list={['st', 'main', { sel: s.name === selected, cur: s.name === selected }]} {...data(s)} aria-label={tip(s)}>
+        <title>{tip(s)}</title>
+        <path d={MAP.paths[s.name]} style={`fill-opacity:${shade(s.score, MAX_SCORE)}`} />
+      </a>
+    ))}
+  </g>
+  <g>
+    {STATES.filter((s) => HITS[s.name]).map((s) => (
+      <a href={s.href} tabindex="-1" aria-hidden="true" class:list={[{ cur: s.name === selected }]}>
+        <ellipse class="hit" cx={MAP.labels[s.name][0]} cy={MAP.labels[s.name][1]} rx={HITS[s.name][0]} ry={HITS[s.name][1]} />
+      </a>
+    ))}
+    {STATES.map((s) => (
+      <text class:list={['code', { sel: s.name === selected }]} data-n={s.name} data-reg={s.region} x={MAP.labels[s.name][0]} y={MAP.labels[s.name][1]} dy=".35em">{s.code}</text>
+    ))}
+  </g>
+  {INSETS.map((ins) => (
+    <a href={ins.s.href} tabindex="-1" aria-hidden="true" class:list={['st', 'inset', { sel: ins.n === selected, cur: ins.n === selected }]} {...data(ins.s)}>
+      <rect class="hit" x={ins.x} y={ins.y} width={ins.w} height={ins.h} />
+      <path d={MAP.paths[ins.n]} transform={ins.t} style={`fill-opacity:${shade(ins.s.score, MAX_SCORE)}`} />
+      <rect class="inset-frame" x={ins.x} y={ins.y} width={ins.w} height={ins.h} />
+      <text class="inset-name" x={ins.x + ins.w / 2} y={ins.y + ins.h + 36}>{ins.n}</text>
+    </a>
+  ))}
+</svg>

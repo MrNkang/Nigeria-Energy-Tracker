@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Ticket from '../components/Ticket.astro';
+import { SITE } from '../data/site.js';
+---
+<Base
+  title={`${SITE.reportTitle} ${SITE.edition} | Nigeria Energy Tracker`}
+  description="The Nigeria Energy Tracker and Ranking Report examines state progress across regulatory readiness, infrastructure, market participation and electricity access under the Electricity Act 2023."
+  path="/report/"
+>
+  <section class="launch" style="padding:96px 0 104px">
+    <div class="wrap launch-grid">
+      <div>
+        <div class="label" style="color:var(--lime)">{SITE.edition} Report</div>
+        <h1 style="margin-top:16px;font-size:clamp(36px,5.4vw,64px);max-width:14ch">Beyond the Electricity Act</h1>
+        <p class="body" style="margin-top:24px">The <strong>Electricity Act 2023</strong> opened up opportunities for state-level electricity market development. Translating these legislative provisions into functioning markets, however, requires more than policy reform.</p>
+        <p class="body">The <strong>{SITE.reportTitle}</strong> examines state progress across regulatory readiness, infrastructure, market participation and electricity access, identifying where progress is being made and where gaps remain.</p>
+        <div class="actions">
+          {SITE.reportLive
+            ? <a class="btn-solid" href={SITE.micrositeUrl}>Open the report</a>
+            : <span class="btn-line btn-soon" aria-disabled="true">Report coming soon</span>}
+          <a class="btn-line" href="/rankings/">See the ranking</a>
+        </div>
+      </div>
+      <Ticket />
+    </div>
+  </section>
+</Base>

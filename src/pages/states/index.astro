@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import NigeriaMap from '../../components/NigeriaMap.astro';
+import { SITE, STATES, REGIONS, MAX_SCORE, shade, rankLabel } from '../../data/site.js';
+---
+<Base
+  title="Explore the Data, State by State | Nigeria Energy Tracker"
+  description="A map of Nigeria's 36 states and the FCT, shaded by electricity market readiness score. Open any state for its full profile."
+  path="/states/"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="label">States · {SITE.edition}</div>
+      <h1>Explore the <span class="flick2">data</span>, state by state</h1>
+      <p class="lede">Darker states meet fewer indicators; brighter states meet more. Select any state to open its profile.</p>
+    </div>
+  </section>
+
+  <section class="explore page">
+    <div class="wrap">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="sorts" role="group" aria-label="View">
+          <button class="active" type="button" data-view="map">Map</button>
+          <button type="button" data-view="grid">Grid</button>
+        </div>
+        <div class="sorts" role="group" aria-label="Lens">
+          <button class="active" type="button" data-lens="all">Overall</button>
+          <button type="button" data-lens="mob">Clean mobility</button>
+        </div>
+        <div class="sorts dim" id="sortGroup" role="group" aria-label="Sort states">
+          <button class="active" type="button" data-sort="rank">By rank</button>
+          <button type="button" data-sort="az">A to Z</button>
+        </div>
+        <div class="sorts" role="group" aria-label="Region">
+          <button class="active" type="button" data-reg="all">All</button>
+          {REGIONS.map(([name, code]) => <button type="button" data-reg={name} title={name} aria-label={name}>{code}</button>)}
+        </div>
+      </div>
+      <p class="readout" id="readout" aria-live="polite">Overall score, out of 17.</p>
+      <div class="mapwrap" id="map" style="max-width:860px;margin-top:10px"><NigeriaMap /></div>
+      <div class="tiles" id="tiles" style="margin-top:18px" hidden>
+        {STATES.map((s) => (
+          <a class="tile" href={s.href} data-n={s.name} data-score={s.score} data-mob={s.mobility} data-reg={s.region}
+             style={`opacity:${shade(s.score, MAX_SCORE)}`} aria-label={`${s.longName}: ${s.score} of ${MAX_SCORE}, rank ${rankLabel(s)}`}>
+            <span class="tc">{s.code}</span><span class="tn">{s.score}/{MAX_SCORE}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // View, lens, order and region controls. The states themselves are plain links and work without JavaScript.
+    (function () {
+      var map = document.getElementById('map'), tiles = document.getElementById('tiles'), readout = document.getElementById('readout');
+      var sts = [].slice.call(map.querySelectorAll('.st[data-score]')), codes = [].slice.call(map.querySelectorAll('.code'));
+      var cells = [].slice.call(tiles.querySelectorAll('.tile')), ranked = cells.slice();
+      var lens = 'all', reg = 'all', sort = 'rank';
+      var max = function () { return lens === 'mob' ? 4 : 17; };
+      var val = function (el) { return +(lens === 'mob' ? el.dataset.mob : el.dataset.score); };
+      var shade = function (el) { return (0.3 + 0.7 * val(el) / max()).toFixed(2); };
+      var base = function () { return lens === 'mob' ? 'Clean mobility score, out of 4.' : 'Overall score, out of 17.'; };
+      function draw() {
+        sts.forEach(function (g) {
+          g.querySelector('path').style.fillOpacity = shade(g);
+          g.classList.toggle('off', reg !== 'all' && g.dataset.reg !== reg);
+        });
+        codes.forEach(function (t) { t.classList.toggle('off', reg !== 'all' && t.dataset.reg !== reg); });
+        var order = sort === 'az'
+          ? cells.slice().sort(function (a, b) { return a.dataset.n.localeCompare(b.dataset.n); })
+          : (lens === 'mob' ? cells.slice().sort(function (a, b) { return val(b) - val(a) || a.dataset.n.localeCompare(b.dataset.n); }) : ranked);
+        order.forEach(function (c) {
+          c.style.opacity = shade(c);
+          c.querySelector('.tn').textContent = val(c) + '/' + max();
+          c.classList.toggle('off', reg !== 'all' && c.dataset.reg !== reg);
+          tiles.appendChild(c);
+        });
+        // with the Clean mobility lens on, a state opens at its clean mobility breakdown
+        [].slice.call(map.querySelectorAll('a')).concat(cells).forEach(function (el) {
+          var h = (el.getAttribute('href') || '').split('#')[0];
+          if (h) el.setAttribute('href', h + (lens === 'mob' ? '#clean-mobility' : ''));
+        });
+        readout.textContent = base();
+      }
+      function group(attr, fn) {
+        document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+          if (b.tagName !== 'BUTTON') return;
+          b.addEventListener('click', function () {
+            document.querySelectorAll('button[' + attr + ']').forEach(function (x) { x.classList.toggle('active', x === b); });
+            fn(b.getAttribute(attr)); draw();
+          });
+        });
+      }
+      group('data-lens', function (v) { lens = v; });
+      group('data-reg', function (v) { reg = v; });
+      group('data-sort', function (v) { sort = v; });
+      group('data-view', function (v) {
+        var isMap = v === 'map';
+        map.hidden = !isMap; tiles.hidden = isMap;
+        document.getElementById('sortGroup').classList.toggle('dim', isMap); // order has no meaning on a map
+      });
+      // on a pointer device, name the state under the cursor
+      function say(el) { readout.textContent = el.dataset.n + ' · ' + val(el) + '/' + max() + (lens === 'mob' ? ' clean mobility' : ' · rank ' + el.dataset.rank); }
+      sts.forEach(function (g) {
+        g.addEventListener('pointerenter', function () { say(g); });
+        g.addEventListener('focus', function () { say(g); });
+        g.addEventListener('pointerleave', function () { readout.textContent = base(); });
+        g.addEventListener('blur', function () { readout.textContent = base(); });
+      });
+    })();
+  </script>
+</Base>

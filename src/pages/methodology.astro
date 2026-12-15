@@ -1,0 +1,102 @@
+---
+// Carried over as it was: this page is not linked from the menu and is kept out of search engines
+// until the indicator lists and sources are filled in.
+import Base from '../layouts/Base.astro';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': 'https://nigeriaenergytracker.com/methodology/#page',
+  url: 'https://nigeriaenergytracker.com/methodology/',
+  name: 'Methodology | Nigeria Energy Tracker',
+};
+---
+<Base
+  title="Methodology | Nigeria Energy Tracker"
+  description="How the Nigeria Energy Tracker assesses all 36 states and the FCT: 17 indicators across five pillars, from policy formulation to infrastructure and electricity access."
+  path="/methodology/"
+  noindex
+  jsonld={jsonld}
+>
+<div class="meth">
+  <section class="intro">
+    <div class="wrap">
+      <div class="label">Methodology</div>
+      <h1>How the tracker scores state electricity markets</h1>
+      <p class="lede">The Electricity Act 2023 created opportunities for states to establish and regulate their own electricity markets. We assess all 36 states and the FCT across 17 indicators and five pillars, tracking progress from policy formulation to infrastructure and electricity access.</p>
+    </div>
+  </section>
+
+  <section class="scoring" id="scoring">
+    <div class="wrap score-grid">
+      <div class="bignum">17<small>Indicators across<br>five pillars</small></div>
+      <div class="prose">
+        <h2>Scoring</h2>
+        <p>Each of the 36 states and the FCT is assessed against the same 17 indicators. A state's score is the number of indicators it meets, out of 17. States are ranked by that score. States with the same score share a rank.</p>
+        <p>Indicators are grouped into five pillars, so each state profile also shows how many indicators it meets within each pillar.</p>
+        <dl class="facts">
+          <div><dt>Coverage</dt><dd>36 states and the FCT</dd></div>
+          <div><dt>Indicators</dt><dd>17, across five pillars</dd></div>
+          <div><dt>Score</dt><dd>Indicators met, out of 17</dd></div>
+          <div><dt>Ranking</dt><dd>By score; tied states share a rank</dd></div>
+          <div><dt>Edition</dt><dd>2026, updated Q3 2026</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars-sec" id="pillars">
+    <div class="wrap">
+      <h2>The five pillars</h2>
+      <p class="sub">From a state's legal framework to what reaches people on the ground.</p>
+      <div class="plist">
+        <article class="pcard">
+          <div class="ptop"><span class="label">Pillar 1</span><span class="pcount">3 indicators</span></div>
+          <h3>Policy formulation</h3>
+          <p>A state electricity law, passed and aligned with the national framework.</p>
+          <!-- Indicators for Policy formulation (3) go here. -->
+        </article>
+        <article class="pcard">
+          <div class="ptop"><span class="label">Pillar 2</span><span class="pcount">3 indicators</span></div>
+          <h3>Regulatory setup</h3>
+          <p>A state commission with tariff and licensing frameworks in place.</p>
+          <!-- Indicators for Regulatory setup (3) go here. -->
+        </article>
+        <article class="pcard">
+          <div class="ptop"><span class="label">Pillar 3</span><span class="pcount">3 indicators</span></div>
+          <h3>Infrastructure</h3>
+          <p>Generation, transmission and renewable projects on the ground.</p>
+          <!-- Indicators for Infrastructure (3) go here. -->
+        </article>
+        <article class="pcard">
+          <div class="ptop"><span class="label">Pillar 4</span><span class="pcount">3 indicators</span></div>
+          <h3>Market participation</h3>
+          <p>Licensed generation, transmission and renewable companies entering.</p>
+          <!-- Indicators for Market participation (3) go here. -->
+        </article>
+        <article class="pcard">
+          <div class="ptop"><span class="label">Pillar 5</span><span class="pcount">5 indicators</span></div>
+          <h3>Performance</h3>
+          <p>Grid reliance falling, access rising, clean transport taking hold.</p>
+          <!-- Indicators for Performance (5) go here. -->
+        </article>
+      </div>
+      <p class="lens"><strong>Clean mobility lens.</strong> The state-by-state explorer also offers a Clean mobility view, which shows each state's clean mobility score out of 4.</p>
+    </div>
+  </section>
+
+  <section class="sources" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <ul class="slist">
+        <li><span class="label">Scores and rankings</span><span>Nigeria Energy Tracker and Ranking Report, Veriv Africa, 2026</span></li>
+        <li><span class="label">State boundaries</span><span>geoBoundaries (<a href="https://www.geoboundaries.org" target="_blank" rel="noopener">www.geoboundaries.org</a>), data from GRID3 (<a href="https://data.grid3.org" target="_blank" rel="noopener">data.grid3.org</a>), CC BY 4.0</span></li>
+        <!-- Indicator-level sources go here: one <li> per indicator or source, grouped by pillar. -->
+      </ul>
+      <div class="back">
+        <a class="btn-solid" href="/states/">Explore the data</a>
+        <a class="btn-line" href="/rankings/">See the ranking</a>
+      </div>
+    </div>
+  </section>
+</div>
+</Base>

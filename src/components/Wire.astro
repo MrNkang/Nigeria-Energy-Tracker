@@ -1,0 +1,13 @@
+---
+const { items } = Astro.props;
+---
+<div class="wire">
+  {items.map((w) => (
+    <div class="wrow">
+      <span class="dot"></span>
+      <span class="wtag">{w.tag}</span>
+      <span class="wtxt">{w.text}</span>
+      <a class="wsrc" href={w.url} target="_blank" rel="noopener">{w.source}</a>
+    </div>
+  ))}
+</div>

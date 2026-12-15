@@ -1,0 +1,32 @@
+---
+import { PILLARS, MAX_SCORE, MAX_MOBILITY, rankLabel } from '../data/site.js';
+const { state: s, heading = true, profileLink = false } = Astro.props;
+const card = JSON.stringify({ n: s.name, c: s.code, r: s.region, p: s.pillars, t: s.score, m: s.mobility, rank: rankLabel(s), slug: s.slug });
+---
+<div class="panel">
+  {heading && (
+    <div class="p-top"><div class="p-state">{s.name}</div><div class="p-score">{s.score}<small>/{MAX_SCORE}</small></div></div>
+  )}
+  <div class="p-meta">Rank {rankLabel(s)} · {s.region} · Clean mobility {s.mobility}/{MAX_MOBILITY}</div>
+  <div class="pillar-rows">
+    {PILLARS.map((p, i) => (
+      <div class="prow">
+        <span class="pl">{p.name}</span>
+        <span class="segs" aria-hidden="true">
+          {Array.from({ length: p.max }, (_, k) => (
+            <span class:list={['seg', k < s.pillars[i] ? (s.pillars[i] === p.max ? 'full' : 'on') : null]}></span>
+          ))}
+        </span>
+        <span class="pv">{s.pillars[i]}/{p.max}</span>
+      </div>
+    ))}
+  </div>
+  <div class="p-links">
+    <button class="sharebtn" type="button" data-scorecard={card}>Share this scorecard</button>
+    {profileLink && <a class="more" href={s.href}>Open the {s.name} profile</a>}
+  </div>
+  <div class="p-src">Indicators met per pillar · Nigeria Energy Tracker {'2026'}</div>
+</div>
+<script>
+  import '../scripts/scorecard.js';
+</script>

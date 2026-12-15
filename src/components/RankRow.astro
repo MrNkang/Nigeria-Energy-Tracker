@@ -1,0 +1,12 @@
+---
+import { MAX_SCORE, rankLabel } from '../data/site.js';
+const { state: s, lead = false } = Astro.props;
+const width = ((s.score / MAX_SCORE) * 100).toFixed(1) + '%';
+---
+<a class:list={['rrow', { lead }]} href={s.href} data-reg={s.region} data-name={s.name} data-score={s.score}
+   aria-label={`${s.longName}: rank ${rankLabel(s)}, ${s.score} of ${MAX_SCORE} indicators met. Open profile.`}>
+  <span class="rpos">{rankLabel(s)}</span>
+  <span class="rstate">{s.name}</span>
+  <span class="rtrack"><span class="rbar" style={`width:${width};display:block`}></span></span>
+  <span class="rscore">{s.score}<small>/{MAX_SCORE}</small></span>
+</a>

@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import RankRow from '../components/RankRow.astro';
+import NigeriaMap from '../components/NigeriaMap.astro';
+import PillarPanel from '../components/PillarPanel.astro';
+import Ticket from '../components/Ticket.astro';
+import Wire from '../components/Wire.astro';
+import { SITE, STATES, PILLARS, WIRE } from '../data/site.js';
+
+const top = STATES.slice(0, 5);
+const bottom = STATES.slice(-5);
+const lead = STATES[0];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/logo.png',
+      parentOrganization: { '@type': 'Organization', name: 'Veriv Africa', url: 'https://verivafrica.com/' } },
+    { '@type': 'WebSite', '@id': SITE.url + '/#site', url: SITE.url + '/', name: SITE.name,
+      description: 'Scoring all 36 Nigerian states and the FCT on electricity market readiness under the Electricity Act 2023.',
+      publisher: { '@id': SITE.url + '/#org' }, inLanguage: 'en-NG' },
+    { '@type': 'Dataset', name: 'Nigeria Energy Tracker State Readiness Ranking 2026',
+      description: "Readiness scores for electricity market reform across Nigeria's 36 states and the Federal Capital Territory.",
+      creator: { '@id': SITE.url + '/#org' }, spatialCoverage: 'Nigeria', temporalCoverage: '2026', url: SITE.url + '/rankings/' },
+  ],
+};
+---
+<Base
+  title="Nigeria Energy Tracker | Ranking Electricity Reform Across Nigeria's 36 States and the FCT"
+  ogTitle="Nigeria Energy Tracker | Which states are ready for the electricity market?"
+  ogDescription="Scoring all 36 states and the FCT on electricity market readiness under the Electricity Act 2023. By Veriv Africa."
+  twitterTitle="Nigeria Energy Tracker"
+  twitterDescription="Which Nigerian states are ready for the electricity market? Rankings, methodology and the 2026 report."
+  description="The Nigeria Energy Tracker scores all 36 states and the FCT on electricity market readiness under the Electricity Act 2023, on 17 indicators across five pillars, from laws passed to people electrified. An initiative of Veriv Africa."
+  path="/"
+  jsonld={jsonld}
+>
+  <!-- Links shared before the site had separate pages (for example /#rankings) still land in the right place. -->
+  <script is:inline slot="head">
+    (function () {
+      var to = { '#rankings': '/rankings/', '#explore': '/states/', '#pulse': '/highlights/', '#launch': '/report/' }[location.hash];
+      if (to) location.replace(to);
+    })();
+  </script>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1>Which states are ready for the <span class="flick">electricity</span> market?</h1>
+        <p class="hero-sub">The Electricity Act 2023 created opportunities for states to establish and regulate their own electricity markets. We assess all 36 states and the FCT across 17 indicators and five pillars, tracking progress from policy formulation to infrastructure and electricity access.</p>
+        <div class="hero-ctas">
+          <a class="btn-solid" href="/rankings/">See the ranking</a>
+          {SITE.reportLive
+            ? <a class="btn-line" href="/report/">Read the report</a>
+            : <span class="btn-line btn-soon" aria-disabled="true">Report coming soon</span>}
+        </div>
+        <div class="func label">
+          <span>Updated {SITE.updated}</span><a class="veriv" href="https://www.verivafrica.com" target="_blank" rel="noopener">By Veriv Africa</a>
+        </div>
+      </div>
+      <div class="hero-icon">
+        <svg viewBox="0 0 995 905" aria-hidden="true"><path class="ibar b1" d="M298.593 365.146H0V904.99H298.593V365.146Z"/><path class="ibar b2" d="M730.739 904.999H432.146L228.7 117.436H527.292L730.739 904.999Z"/><path class="ibar b3" d="M994.225 0H695.632V787.564H994.225V0Z"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="rank">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The Ranking: Top to Bottom Five</h2>
+        <span class="label" style="color:rgba(255,255,255,.55)">Indicators met, out of 17</span>
+      </div>
+      <div class="rank-table">
+        <div class="rgroup">Top five</div>
+        {top.map((s, i) => <RankRow state={s} lead={i === 0} />)}
+        <div class="rgroup">Bottom five</div>
+        {bottom.map((s) => <RankRow state={s} />)}
+      </div>
+      <div class="source">= marks a tie. Tied states share a rank and are listed A to Z, so ranks run from 1 to 12.</div>
+      <div class="source" style="margin-top:8px">Source: {SITE.reportTitle}, Veriv Africa, {SITE.edition} · Full state profiles in the report</div>
+      <a class="more" href="/rankings/">See all 36 states and the FCT</a>
+    </div>
+  </section>
+
+  <section class="explore">
+    <div class="wrap">
+      <div class="ex-head">
+        <h2>Explore the <span class="flick2">data</span>, state by state</h2>
+      </div>
+      <div class="ex-grid">
+        <div class="mapwrap"><NigeriaMap selected={lead.name} /></div>
+        <div>
+          <PillarPanel state={lead} profileLink />
+          <a class="more" href="/states/">Open the explorer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pulse">
+    <div class="wrap">
+      <div class="sec-head"><h2>On the <span class="wireword">wire<svg class="wu" viewBox="0 0 200 30" aria-hidden="true" preserveAspectRatio="none"><path class="wu-base" pathLength="100" d="M4,6 C58,28 142,28 196,6"/><path class="wu-live" pathLength="100" d="M4,6 C58,28 142,28 196,6"/></svg></span></h2><span class="label" style="color:rgba(13,30,54,.5)">What moved this quarter</span></div>
+      <Wire items={WIRE.slice(0, 3)} />
+      <a class="more" href="/highlights/">All highlights</a>
+    </div>
+  </section>
+
+  <section class="count" id="method">
+    <div class="wrap count-grid">
+      <div class="bignum">37<small>Markets scored: 36 states<br>and the FCT, on 17 indicators</small></div>
+      <div class="pillars">
+        {PILLARS.map((p, i) => (
+          <div class="pillar" style={i === 3 ? 'background:var(--white);color:var(--navy);box-shadow:10px 10px 0 var(--green)' : i === 4 ? 'background:var(--navy);color:var(--white);box-shadow:10px 10px 0 var(--green)' : undefined}>
+            <div class="label">{p.name}</div><p>{p.blurb}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="launch">
+    <div class="wrap launch-grid">
+      <div>
+        <h2>Beyond the Electricity Act</h2>
+        <p class="body">The <strong>Electricity Act 2023</strong> opened up opportunities for state-level electricity market development. Translating these legislative provisions into functioning markets, however, requires more than policy reform.</p>
+        <p class="body">The <strong>{SITE.reportTitle}</strong> examines state progress across regulatory readiness, infrastructure, market participation and electricity access, identifying where progress is being made and where gaps remain.</p>
+        <a class="more" href="/report/">About the {SITE.edition} report</a>
+      </div>
+      <Ticket />
+    </div>
+  </section>
+</Base>

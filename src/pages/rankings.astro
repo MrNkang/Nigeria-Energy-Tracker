@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import RankRow from '../components/RankRow.astro';
+import { SITE, STATES, REGIONS, RANKS } from '../data/site.js';
+---
+<Base
+  title="State Rankings 2026 | Nigeria Energy Tracker"
+  description="All 36 states and the FCT ranked on electricity market readiness under the Electricity Act 2023, by indicators met out of 17."
+  path="/rankings/"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="label">Rankings · {SITE.edition}</div>
+      <h1>How the 36 states and the FCT rank</h1>
+      <p class="lede">Each state is scored on the number of indicators it meets, out of 17. Select a state to open its profile.</p>
+    </div>
+  </section>
+
+  <section class="rank page">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rank-tools">
+          <div class="sorts" role="group" aria-label="Region">
+            <button class="active" type="button" data-reg="all">All</button>
+            {REGIONS.map(([name, code]) => <button type="button" data-reg={name} title={name} aria-label={name}>{code}</button>)}
+          </div>
+          <div class="sorts" role="group" aria-label="Order">
+            <button class="active" type="button" data-sort="rank">By rank</button>
+            <button type="button" data-sort="az">A to Z</button>
+          </div>
+        </div>
+        <span class="label" style="color:rgba(255,255,255,.55)">Indicators met, out of 17</span>
+      </div>
+      <div class="rank-table" id="rankTable" style="margin-top:28px">
+        {STATES.map((s, i) => <RankRow state={s} lead={i === 0} />)}
+      </div>
+      <div class="source">= marks a tie. Tied states share a rank and are listed A to Z, so ranks run from 1 to {RANKS}.</div>
+      <div class="source" style="margin-top:8px">Source: {SITE.reportTitle}, Veriv Africa, {SITE.edition} · Full state profiles in the report</div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Region filter and order. Without JavaScript the full ranked list is simply shown.
+    (function () {
+      var table = document.getElementById('rankTable');
+      var rows = [].slice.call(table.querySelectorAll('.rrow'));
+      var ranked = rows.slice(), reg = 'all';
+      function on(group, attr, fn) {
+        document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+          b.addEventListener('click', function () {
+            document.querySelectorAll('[' + attr + ']').forEach(function (x) { x.classList.toggle('active', x === b); });
+            fn(b.getAttribute(attr));
+          });
+        });
+      }
+      on('reg', 'data-reg', function (v) {
+        reg = v;
+        rows.forEach(function (r) { r.hidden = reg !== 'all' && r.dataset.reg !== reg; });
+      });
+      on('sort', 'data-sort', function (v) {
+        var order = v === 'az'
+          ? rows.slice().sort(function (a, b) { return a.dataset.name.localeCompare(b.dataset.name); })
+          : ranked;
+        order.forEach(function (r) { table.appendChild(r); });
+      });
+    })();
+  </script>
+</Base>
