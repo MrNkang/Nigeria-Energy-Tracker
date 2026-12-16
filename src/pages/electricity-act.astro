@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, STATES, MAX_SCORE, rankLabel } from '../data/site.js';
+// Every figure on this page comes from the report (section 3.2 and 3.3) or from the published scores.
+const lead = STATES[0];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'The Electricity Act 2023: what it changed for Nigeria\'s states',
+  description: 'What the Electricity Act 2023 lets state governments do, what NERC keeps, and how far each of the 36 states and the FCT has come.',
+  author: { '@type': 'Organization', name: 'Veriv Africa', url: 'https://verivafrica.com/' },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+  mainEntityOfPage: SITE.url + '/electricity-act/',
+  isBasedOn: { '@type': 'Report', name: SITE.reportTitle, url: SITE.micrositeUrl },
+};
+---
+<Base
+  title="Electricity Act 2023 explained: what Nigeria's states can now do | Nigeria Energy Tracker"
+  description="The Electricity Act 2023 lets Nigerian states regulate electricity generation, transmission and distribution within their borders. What the Act changed, what NERC still controls, and how far each state has come."
+  path="/electricity-act/"
+  jsonld={jsonld}
+>
+<div class="meth act">
+  <section class="intro">
+    <div class="wrap">
+      <div class="label">Electricity Act 2023</div>
+      <h1>What the Electricity Act 2023 changed for Nigeria's states</h1>
+      <p class="lede">Before 2023, electricity in Nigeria was regulated from the centre. The Electricity Act 2023 lets each of the 36 states and the FCT regulate generation, transmission and distribution within its own borders. This tracker scores how far each one has gone.</p>
+    </div>
+  </section>
+
+  <section class="scoring">
+    <div class="wrap score-grid">
+      <div class="bignum">2023<small>The year the Act<br>became law</small></div>
+      <div class="prose">
+        <h2>What states can now do</h2>
+        <p>The Act empowers state governments to regulate the full spectrum of the sector within their territories: generation, transmission and distribution. A state does this by passing its own electricity law, setting up a state electricity regulatory commission, and asking the Nigerian Electricity Regulatory Commission (NERC) to transfer regulatory oversight of its intrastate market.</p>
+        <p>Once that transfer is complete, the state commission can issue licences to generation and distribution companies, set its own pricing and regulatory regime, and attract investment into its own market. The stated purpose is to increase electricity access across all 36 states and the FCT, especially in underserved and unserved areas.</p>
+        <h2 style="margin-top:40px">What NERC keeps</h2>
+        <p>NERC retains authority over the national grid, wholesale interstate generation and overall grid management, through the Federal Electricity Market. It also keeps regulating electricity inside any state that has not yet set up its own regulator, and it regulates generation from water sources, which the Act places under federal control.</p>
+        <p>That creates a dual model, and the report notes where it strains: joint projects between neighbouring states draw in NERC because they cross state lines, and a proposed amendment to the Act, opposed by a coalition of 16 state regulators, would give NERC overarching control over consumer protection, technical standards and competition.</p>
+        <dl class="facts">
+          <div><dt>States with their own electricity law</dt><dd>31</dd></div>
+          <div><dt>States with a regulatory commission</dt><dd>20</dd></div>
+          <div><dt>Commissions with oversight transferred from NERC</dt><dd>16</dd></div>
+          <div><dt>Source</dt><dd>{SITE.reportTitle}, 2026</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars-sec">
+    <div class="wrap">
+      <h2>How far each state has come</h2>
+      <p class="sub">The tracker scores every state on 17 indicators, from passing a law to people actually getting power.</p>
+      <div class="prose">
+        <p>A law on paper is the first step. The ranking also counts whether a state has a working regulator with tariff and licensing frameworks, whether generation, transmission and renewable projects exist on the ground, whether licensed companies have entered the market, and whether access is improving. {lead.longName} leads the 2026 edition with {lead.score} of {MAX_SCORE} indicators met; the lowest-scoring states meet {STATES[STATES.length - 1].score}.</p>
+        <p style="margin-top:22px"><a class="btn-solid" href="/rankings/">See the full ranking</a> <a class="btn-line" href="/states/" style="margin-left:10px">Open any state</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+</Base>

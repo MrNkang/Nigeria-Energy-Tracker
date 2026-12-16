@@ -15,8 +15,10 @@ const region = STATES.filter((x) => x.region === s.region);
 const regionLevels = [...new Set(region.map((x) => x.score))].sort((a, b) => b - a);
 const regionRank = regionLevels.indexOf(s.score) + 1;
 const regionTied = region.filter((x) => x.score === s.score).length > 1;
-const title = `${s.longName}: ${s.score} of ${MAX_SCORE} | Nigeria Energy Tracker`;
-const description = `${s.longName} meets ${s.score} of 17 indicators of electricity market readiness under the Electricity Act 2023, rank ${rankLabel(s)} among the 36 states and the FCT.`;
+const title = `${s.longName} electricity ranking ${SITE.edition}: ${s.score} of ${MAX_SCORE} | Nigeria Energy Tracker`;
+const description = `How ready ${s.longName} is for its own electricity market under the Electricity Act 2023: ${s.score} of 17 indicators met, rank ${rankLabel(s)} of the 36 states and the FCT, with its state electricity law, regulator, projects, market entry and access scored.`;
+const P = s.pillars; // policy, regulatory, infrastructure, market, performance
+const summary = `${s.longName} meets ${P[0]} of 3 indicators on policy formulation (a state electricity law), ${P[1]} of 3 on regulatory setup (a state electricity regulatory commission with tariff and licensing frameworks), ${P[2]} of 3 on infrastructure (generation, transmission and renewable projects), ${P[3]} of 3 on market participation (licensed companies entering the market) and ${P[4]} of 5 on performance (grid reliance, access and clean transport).`;
 ---
 <Base title={title} description={description} path={s.href} image={`/og/${s.slug}.png`}>
   <section class="state-head">
@@ -36,6 +38,7 @@ const description = `${s.longName} meets ${s.score} of 17 indicators of electric
     <div class="wrap state-grid">
       <div>
         <PillarPanel state={s} heading={false} />
+        <p class="state-summary">{summary}</p>
         <h2 class="small" style="margin-top:56px">Where {s.name} stands</h2>
         <dl class="facts" style="margin-top:22px">
           <div><dt>Overall rank</dt><dd>{rankLabel(s)} of {RANKS} ranks{tiedWith.length > 0 && <>, level with {tiedWith.map((x, k) => <>{k > 0 && (k === tiedWith.length - 1 ? ' and ' : ', ')}<a href={x.href}>{x.name}</a></>)}</>}</dd></div>
