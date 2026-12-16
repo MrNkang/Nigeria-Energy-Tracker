@@ -174,3 +174,10 @@ h2.small{font-size:clamp(24px,3vw,32px)}
 .wmeta .wsrc{grid-column:auto}
 .wmeta time{white-space:nowrap}
 @media(max-width:620px){.wmeta{grid-column:2}}
+
+/* Electricity Act page and the per-state summary sentence */
+.act .pillars-sec .prose{margin-top:26px}
+.act .pillars-sec .prose p{color:var(--navy)}
+.act .pillars-sec .btn-line{border-color:var(--navy);color:var(--navy)}
+.launch p.body a,.act .prose a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.state-summary{margin-top:26px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.72);max-width:62ch}
