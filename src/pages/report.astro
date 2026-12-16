@@ -17,7 +17,7 @@ import { SITE } from '../data/site.js';
         <p class="body">The <strong>{SITE.reportTitle}</strong> examines state progress across regulatory readiness, infrastructure, market participation and electricity access, identifying where progress is being made and where gaps remain.</p>
         <div class="actions">
           {SITE.reportLive
-            ? <a class="btn-solid" href={SITE.micrositeUrl}>Open the report</a>
+            ? <a class="btn-solid" href={SITE.micrositeUrl} target="_blank" rel="noopener">Open the report</a>
             : <span class="btn-line btn-soon" aria-disabled="true">Report coming soon</span>}
           <a class="btn-line" href="/rankings/">See the ranking</a>
         </div>

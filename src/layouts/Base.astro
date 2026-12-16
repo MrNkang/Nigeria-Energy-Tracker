@@ -20,6 +20,8 @@ const url = SITE.url + path;
 const here = Astro.url.pathname;
 const current = (href) => (here.startsWith(href) ? 'page' : undefined);
 const links = [...NAV, EXPLORE];
+// links that leave the site (the report microsite) open in a new tab
+const ext = (l) => (l.external ? { target: '_blank', rel: 'noopener' } : {});
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -65,14 +67,14 @@ const links = [...NAV, EXPLORE];
   <div class="wrap nav">
     <a href="/" aria-label="Nigeria Energy Tracker home"><Lockup /></a>
     <nav class="nav-right" aria-label="Main">
-      {NAV.map((l) => <a class="link" href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      {NAV.map((l) => <a class="link" href={l.href} aria-current={current(l.href)} {...ext(l)}>{l.label}</a>)}
       <a class="cta" href={EXPLORE.href}>{EXPLORE.label}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
   </div>
   <nav class="menu" id="menu" aria-label="Main, small screens" hidden>
     <a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a>
-    {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    {links.map((l) => <a href={l.href} aria-current={current(l.href)} {...ext(l)}>{l.label}</a>)}
   </nav>
 </header>
 
@@ -84,7 +86,7 @@ const links = [...NAV, EXPLORE];
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
       <a href="/">Home</a>
-      {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
+      {NAV.map((l) => <a href={l.href} {...ext(l)}>{l.label}</a>)}
       <a href={EXPLORE.href}>States</a>
     </nav>
     <div class="foot">
