@@ -147,7 +147,7 @@ h2.small{font-size:clamp(24px,3vw,32px)}
 @media(max-width:620px){
   .wrow{grid-template-columns:18px 1fr;gap:6px 12px}
   .wrow .dot{grid-row:1 / span 3;align-self:start;margin-top:2px}
-  .wtag,.wtxt,.wsrc{grid-column:2}
+  .wtag,.wtxt,.wmeta{grid-column:2}
 }
 
 /* Small phones: the seven region buttons share the row and do not run off the screen. */
@@ -168,3 +168,9 @@ h2.small{font-size:clamp(24px,3vw,32px)}
 .facts.mob dd small{font-weight:500;font-size:13px;color:rgba(255,255,255,.6);white-space:normal}
 @media(max-width:560px){.facts.mob div{grid-template-columns:1fr auto;gap:14px}.facts.mob dd small{display:block}}
 #clean-mobility{scroll-margin-top:96px}
+
+/* On the wire: source and publication date share one line under each item. */
+.wmeta{grid-column:3;justify-self:start;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(13,30,54,.5)}
+.wmeta .wsrc{grid-column:auto}
+.wmeta time{white-space:nowrap}
+@media(max-width:620px){.wmeta{grid-column:2}}

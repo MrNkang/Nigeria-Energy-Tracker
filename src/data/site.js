@@ -9,7 +9,7 @@ export const SITE = {
   name: 'Nigeria Energy Tracker',
   edition: '2026',
   updated: 'Q3 2026',
-  reportTitle: 'Nigeria Energy Tracker and Ranking Report',
+  reportTitle: 'Nigeria State Electricity Tracker and Ranking Report',
   email: 'info@nigeriaenergytracker.com',
   // Launch switch. Set reportLive to true once the report microsite is published;
   // the Report page and the home page then link to micrositeUrl instead of "Report coming soon".
