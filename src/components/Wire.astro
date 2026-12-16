@@ -1,5 +1,8 @@
 ---
 const { items } = Astro.props;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// '2026-10-15' -> '15 Oct 2026'. Items without a confirmed publication date show the source only.
+const when = (d) => { const [y, m, day] = d.split('-').map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
 ---
 <div class="wire">
   {items.map((w) => (
@@ -7,7 +10,7 @@ const { items } = Astro.props;
       <span class="dot"></span>
       <span class="wtag">{w.tag}</span>
       <span class="wtxt">{w.text}</span>
-      <a class="wsrc" href={w.url} target="_blank" rel="noopener">{w.source}</a>
+      <span class="wmeta"><a class="wsrc" href={w.url} target="_blank" rel="noopener">{w.source}</a>{w.date && <time datetime={w.date}> · {when(w.date)}</time>}</span>
     </div>
   ))}
 </div>

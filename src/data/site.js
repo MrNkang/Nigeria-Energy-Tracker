@@ -9,18 +9,20 @@ export const SITE = {
   name: 'Nigeria Energy Tracker',
   edition: '2026',
   updated: 'Q3 2026',
-  reportTitle: 'Nigeria Energy Tracker and Ranking Report',
+  reportTitle: 'Nigeria State Electricity Tracker and Ranking Report',
   email: 'info@nigeriaenergytracker.com',
-  // Launch switch. Set reportLive to true once the report microsite is published;
-  // the Report page and the home page then link to micrositeUrl instead of "Report coming soon".
-  reportLive: false,
+  // Launch switch. While reportLive is true, the "2026 Report" menu item and the report buttons
+  // open the microsite at micrositeUrl. Set it to false to go back to "Report coming soon".
+  reportLive: true,
   micrositeUrl: 'https://report.nigeriaenergytracker.com/',
 };
 
 export const NAV = [
   { href: '/rankings/', label: 'Rankings' },
   { href: '/highlights/', label: 'Highlights' },
-  { href: '/report/', label: '2026 Report' },
+  SITE.reportLive
+    ? { href: SITE.micrositeUrl, label: '2026 Report', external: true }
+    : { href: '/report/', label: '2026 Report' },
 ];
 export const EXPLORE = { href: '/states/', label: 'Explore the data' };
 
