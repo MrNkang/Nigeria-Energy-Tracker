@@ -112,5 +112,9 @@ async function share(s) {
 }
 
 document.querySelectorAll('[data-scorecard]').forEach((btn) => {
-  btn.addEventListener('click', () => share(JSON.parse(btn.dataset.scorecard)));
+  btn.addEventListener('click', () => {
+    const s = JSON.parse(btn.dataset.scorecard);
+    if (window.netTrack) window.netTrack('save_scorecard', { state: s.n });
+    share(s);
+  });
 });

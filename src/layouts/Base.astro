@@ -52,6 +52,26 @@ const ext = (l) => (l.external ? { target: '_blank', rel: 'noopener' } : {});
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <slot name="head" />
+<script is:inline>
+/* Google Analytics 4 (G-V6TMJSC5GQ). Loads only on the live address, so deploy previews and local builds are not counted.
+   netTrack(name, params) sends one event and does nothing anywhere else. */
+(function () {
+  var h = location.hostname, LIVE = h === 'nigeriaenergytracker.com' || h === 'www.nigeriaenergytracker.com';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  window.netTrack = function (name, params) { if (LIVE) try { gtag('event', name, params || {}); } catch (e) {} };
+  if (!LIVE) return;
+  var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-V6TMJSC5GQ'; document.head.appendChild(s);
+  gtag('js', new Date()); gtag('config', 'G-V6TMJSC5GQ', { site_section: 'tracker' });
+  // clicks worth counting: going to the report, and the news items on the wire
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a || !a.href) return;
+    var place = a.closest('header') ? 'menu' : a.closest('footer') ? 'footer' : (a.closest('section') && a.closest('section').className.split(' ')[0]) || 'page';
+    if (a.href.indexOf('report.nigeriaenergytracker.com') > -1) netTrack('open_report', { button_location: place, page_path: location.pathname });
+    else if (a.classList.contains('wsrc')) netTrack('open_news_item', { source: a.textContent.trim() });
+  }, true);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -97,7 +117,8 @@ const ext = (l) => (l.external ? { target: '_blank', rel: 'noopener' } : {});
       </div>
       <span class="fine">nigeriaenergytracker.com · {SITE.email}</span>
     </div>
-    <p class="foot-credit">Map boundaries: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a>, data from <a href="https://data.grid3.org" target="_blank" rel="noopener">GRID3</a></p>
+    <p class="foot-credit">This site counts visits and clicks with Google Analytics, without names or emails.</p>
+    <p class="foot-credit" style="margin-top:6px">Map boundaries: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a>, data from <a href="https://data.grid3.org" target="_blank" rel="noopener">GRID3</a></p>
   </div>
 </footer>
 
